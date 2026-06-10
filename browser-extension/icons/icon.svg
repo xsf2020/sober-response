@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- Background -->
+  <rect width="128" height="128" rx="16" fill="#0a0a0c"/>
+  <rect width="128" height="128" rx="16" fill="none" stroke="#30363d" stroke-width="2"/>
+
+  <!-- Prompt symbol: >_ -->
+  <text x="28" y="56" font-family="'JetBrains Mono', 'Consolas', 'Courier New', monospace"
+        font-size="48" font-weight="700" fill="#3fb950">&gt;_</text>
+
+  <!-- Decorative dots -->
+  <circle cx="28" cy="80" r="4" fill="#ff5f57"/>
+  <circle cx="42" cy="80" r="4" fill="#febc2e"/>
+  <circle cx="56" cy="80" r="4" fill="#28c840"/>
+
+  <!-- Bottom accent line -->
+  <rect x="24" y="98" width="80" height="3" rx="1.5" fill="#58a6ff" opacity="0.6"/>
+</svg>

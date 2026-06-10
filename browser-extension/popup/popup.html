@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prompt Manager</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header id="header">
+    <span class="dots"><i></i><i></i><i></i></span>
+    <span class="title">prompt-manager</span>
+    <button id="btn-menu" title="导入/导出">⋮</button>
+  </header>
+
+  <!-- Search -->
+  <div id="search-bar">
+    <input type="text" id="search-input" placeholder="搜索提示词..." autocomplete="off">
+    <button id="btn-clear-search" class="hidden">✕</button>
+  </div>
+
+  <!-- Prompt List -->
+  <main id="main">
+    <div id="site-info">
+      <span id="site-label">当前站点</span>
+      <span id="site-name">检测中...</span>
+    </div>
+
+    <div id="prompt-list"></div>
+
+    <div id="empty-state" class="hidden">
+      <span class="empty-icon">📝</span>
+      <span class="empty-text">暂无提示词，点击下方按钮创建</span>
+    </div>
+  </main>
+
+  <!-- Editor Overlay -->
+  <div id="editor-overlay" class="hidden">
+    <div id="editor-panel">
+      <div id="editor-header">
+        <span id="editor-title">新建提示词</span>
+        <button id="btn-close-editor">✕</button>
+      </div>
+      <div id="editor-body">
+        <label for="prompt-name">名称</label>
+        <input type="text" id="prompt-name" placeholder="提示词名称..." autocomplete="off">
+        <label for="prompt-content">内容</label>
+        <textarea id="prompt-content" placeholder="输入提示词内容..." rows="8"></textarea>
+      </div>
+      <div id="editor-footer">
+        <button id="btn-save-prompt">保存</button>
+        <button id="btn-cancel-editor">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Dialog -->
+  <div id="confirm-overlay" class="hidden">
+    <div id="confirm-dialog">
+      <p id="confirm-msg">确定要删除此提示词吗？</p>
+      <div id="confirm-actions">
+        <button id="btn-confirm-yes">确定</button>
+        <button id="btn-confirm-no">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Menu Dropdown -->
+  <div id="menu-dropdown" class="hidden">
+    <button id="btn-export">📥 导出全部 (JSON)</button>
+    <button id="btn-import">📤 导入 (JSON)</button>
+  </div>
+
+  <!-- Footer -->
+  <footer id="footer">
+    <span id="prompt-count">0 个提示词</span>
+    <span id="hint-text">Ctrl+Shift+K</span>
+  </footer>
+
+  <!-- Add Button (floating) -->
+  <button id="btn-add" title="新建提示词">+</button>
+
+  <script src="popup.js"></script>
+</body>
+</html>

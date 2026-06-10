@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Prompt Manager — 提示词管理器",
+  "version": "2.0.0",
+  "description": "通用提示词管理器，储存、管理、一键注入自定义 Prompt 到任意 LLM 网页端（豆包、Gemini、ChatGPT、Claude、Kimi、DeepSeek 等）",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "clipboardWrite"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": [
+        "content-script/content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Prompt Manager"
+  },
+  "commands": {
+    "toggle-terminal": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+K",
+        "mac": "Command+Shift+K"
+      },
+      "description": "打开 Prompt Manager 控制面板"
+    }
+  }
+}
